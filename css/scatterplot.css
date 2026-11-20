@@ -1,34 +1,84 @@
-/* Scatterplot */
+/* =========================================
+   Scatterplot
+   Renter vs. Mortgaged-Owner Cost Burden
+   ========================================= */
+
+
+/* Main scatterplot container */
 #scatterplot {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
 }
 
+
+/* Responsive SVG */
 #scatterplot svg {
   width: 100%;
   height: auto;
 }
 
-.chart-title {
+
+/* Chart title */
+#scatterplot .chart-title {
   font-size: 20px;
   font-weight: 600;
 }
 
-.axis-label {
+
+/* Axis labels */
+#scatterplot .axis-label {
   font-size: 14px;
 }
 
-.equality-line {
+
+/* Equality reference line */
+#scatterplot .equality-line {
   stroke: #666;
   stroke-width: 1.5;
   stroke-dasharray: 6 5;
 }
 
-.metro-point {
+
+/* Metro data points */
+#scatterplot .metro-point {
   cursor: pointer;
 }
 
+
+/* =========================================
+   Year selector
+   ========================================= */
+
+#scatterplot .scatter-controls {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 10px auto;
+  font-size: 15px;
+}
+
+
+#scatterplot .scatter-controls label {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+
+#scatterplot #scatter-year-select {
+  font-size: 14px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   Tooltip
+   ========================================= */
+
+/*
+  Tooltip is appended directly to <body> by D3,
+  so it cannot be nested under #scatterplot.
+*/
 .scatter-tooltip {
   position: absolute;
   background: white;
@@ -39,23 +89,4 @@
   line-height: 1.4;
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Scatterplot year selector */
-.scatter-controls {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto 10px auto;
-  font-size: 15px;
-}
-
-.scatter-controls label {
-  font-weight: 600;
-  margin-right: 6px;
-}
-
-#scatter-year-select {
-  font-size: 14px;
-  padding: 4px 8px;
-  cursor: pointer;
 }
