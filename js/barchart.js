@@ -21,8 +21,24 @@ d3.csv("data/acs_metro_web.csv").then(data => {
     .style("display", "none")
     .style("pointer-events", "none");
 
-  let selectedMetro = null;
+  const selectedMetros = [];
+  let brushedMetros = null;
 
+  function updateBarHighlights() {
+    svg.selectAll(".metro-bar")
+      .classed("is-selected", d =>
+        selectedMetros.includes(String(d.cbsa_code))
+      )
+      .classed("is-brushed", d =>
+        brushedMetros !== null && brushedMetros.includes(String(d.cbsa_code))
+      )
+      .classed("is-muted", d =>
+        brushedMetros !== null &&
+        !brushedMetros.includes(String(d.cbsa_code)) &&
+        !selectedMetros.includes(String(d.cbsa_code))
+      );
+  }
+// Draw the bar chart for a given year
   function drawChart(year) {
 
     svg.selectAll("*").remove();
@@ -47,14 +63,29 @@ d3.csv("data/acs_metro_web.csv").then(data => {
 
     let visibleMetros = ranked;
 
+    // Determine which metros to display based on the selected mode
     if (mode === "top") {
       visibleMetros = ranked.slice(0, n);
     }
 
     if (mode === "bottom") {
-      visibleMetros = ranked.slice(-n).reverse();
+      visibleMetros = ranked.slice(-n);
+    }
+    
+    const shown = visibleMetros.length;
+    const metroLabel = shown === 1 ? "metro" : "metros";
+
+    let title = `All ${shown} metros`;
+    if (mode !== "all") {
+      const ranking = mode === "top" ? "Top" : "Bottom";
+      title = `${ranking} ${shown} ${metroLabel}`;
+    }
+    if (shown === 0) {
+      title = "No metro data";
     }
 
+d3.select("#bar-chart-title")
+  .text(`${title} by renter housing cost burden (${year})`);
     const height = Math.max(1, visibleMetros.length) * 26;
     const svgHeight = height + margin.top + margin.bottom;
 
@@ -105,9 +136,6 @@ d3.csv("data/acs_metro_web.csv").then(data => {
         xScale(Number(d.renter_burden_pct)) - xScale(0)
       )
       .attr("height", yScale.bandwidth())
-      .attr("fill", d =>
-        d.cbsa_code === selectedMetro ? "#ef8735" : "steelblue"
-      )
       .style("cursor", "pointer")
 
       // Tooltip
@@ -129,38 +157,42 @@ d3.csv("data/acs_metro_web.csv").then(data => {
         tooltip.style("display", "none");
       })
 
-      // Select metro
+      // Toggle said metro when bar is clicked
       .on("click", function(event, d) {
+        const code = String(d.cbsa_code);
+        const index = selectedMetros.indexOf(code);
 
-        selectedMetro = d.cbsa_code;
+        if (index !== -1) {
+          selectedMetros.splice(index, 1);
+        } else {
+          selectedMetros.push(code);
 
-        document.dispatchEvent(
-          new CustomEvent("housing:metroSelected", {
-            detail: {
-              cbsa_code: d.cbsa_code,
-              source: "barchart"
-            }
-          })
-        );
+          document.dispatchEvent(new CustomEvent("housing:metroSelected", {
+            detail: { cbsa_code: code, source: "barchart" }
+          }));
+        }
 
-        updateChart();
+        updateBarHighlights();
       });
-  }
+
+    updateBarHighlights();
+  } 
 
   function updateChart() {
     drawChart(yearDropdown.property("value"));
   }
-
+  
   // Receive selection from other charts
   document.addEventListener("housing:metroSelected", function(event) {
+    const { cbsa_code, source } = event.detail;
+    if (source === "barchart" || cbsa_code == null) return;
 
-    selectedMetro = event.detail.cbsa_code;
-
-    svg.selectAll(".metro-bar")
-      .attr("fill", d =>
-        d.cbsa_code === selectedMetro ? "#ef8735" : "steelblue"
-      );
-  });
+    const code = String(cbsa_code);
+    if (!selectedMetros.includes(code)) {
+      selectedMetros.push(code);
+}
+    updateBarHighlights();
+    });
 
   yearDropdown.on("change", updateChart);
   modeDropdown.on("change", updateChart);
