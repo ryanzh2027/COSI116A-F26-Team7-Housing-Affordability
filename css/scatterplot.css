@@ -40,3 +40,22 @@
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
+
+/* Scatterplot year selector */
+.scatter-controls {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 10px auto;
+  font-size: 15px;
+}
+
+.scatter-controls label {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+#scatter-year-select {
+  font-size: 14px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
