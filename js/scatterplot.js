@@ -1,40 +1,25 @@
+function renderScatterplot() {
 
-/*
- *
- * Click: replace selection
- * Modifier + click: add/remove one
- * Drag: replace selection
- * Modifier + drag: add
- *
- * Selected orange, hover orange ring.
- * No HTML changes.
- */
+  // Remove old chart content if this function is called again
+  d3.select("#scatterplot").html("");
 
-function drawScatterplot(data, cbsa, year) {
-  const svg = d3.select("#scatterplot");
-  svg.selectAll("*").remove();
-
-  svg
-    .attr("viewBox", "0 0 760 520")
-    .attr("preserveAspectRatio", "xMidYMid meet");
-
-  const W = 760;
-  const H = 520;
-
+  // --------------------------------------------------
+  // 1. Chart dimensions
+  // --------------------------------------------------
   const margin = {
-    top: 65,
-    right: 36,
-    bottom: 76,
-    left: 85
+    top: 60,
+    right: 40,
+    bottom: 75,
+    left: 80
   };
 
-  const w = W - margin.left - margin.right;
-  const h = H - margin.top - margin.bottom;
+  const width = 760 - margin.left - margin.right;
+  const height = 520 - margin.top - margin.bottom;
 
 
-  // -----------------------------
-  // 2. Load ACS data
-  // -----------------------------
+  // --------------------------------------------------
+  // 2. Load ACS metro data
+  // --------------------------------------------------
   d3.csv("data/acs_metro_web_with_comparability.csv", d => ({
 
     year: +d.year,
@@ -64,11 +49,10 @@ function drawScatterplot(data, cbsa, year) {
   })).then(data => {
 
 
-    // -----------------------------
-    // 3. Keep only comparable 2024 metros
-    // -----------------------------
-    const filteredData = data.filter(d =>
-      d.year === 2024 &&
+    // --------------------------------------------------
+    // 3. Keep only valid and trend-comparable metros
+    // --------------------------------------------------
+    const validData = data.filter(d =>
       d.trend_comparable &&
       Number.isFinite(d.renter_burden_pct) &&
       Number.isFinite(d.mortgage_owner_burden_pct) &&
@@ -76,9 +60,40 @@ function drawScatterplot(data, cbsa, year) {
     );
 
 
-    // -----------------------------
-    // 4. Create SVG
-    // -----------------------------
+    // --------------------------------------------------
+    // 4. Create year selector
+    // --------------------------------------------------
+    const controls = d3.select("#scatterplot")
+      .append("div")
+      .attr("class", "scatter-controls");
+
+
+    controls.append("label")
+      .attr("for", "scatter-year-select")
+      .text("Year: ");
+
+
+    const yearSelect = controls.append("select")
+      .attr("id", "scatter-year-select");
+
+
+    const years = Array.from(
+      new Set(validData.map(d => d.year))
+    ).sort((a, b) => a - b);
+
+
+    yearSelect.selectAll("option")
+      .data(years)
+      .enter()
+      .append("option")
+      .attr("value", d => d)
+      .property("selected", d => d === 2024)
+      .text(d => d);
+
+
+    // --------------------------------------------------
+    // 5. Create SVG
+    // --------------------------------------------------
     const svg = d3.select("#scatterplot")
       .append("svg")
       .attr(
@@ -89,20 +104,23 @@ function drawScatterplot(data, cbsa, year) {
       .attr("preserveAspectRatio", "xMidYMid meet");
 
 
-  const chart = svg.append("g")
-    .attr(
-      "transform",
-      `translate(${margin.left},${margin.top})`
-    );
+    const chart = svg.append("g")
+      .attr(
+        "transform",
+        `translate(${margin.left},${margin.top})`
+      );
 
 
-    // -----------------------------
-    // 5. Create scales
-    // -----------------------------
+    // --------------------------------------------------
+    // 6. Fixed scales for ALL years
+    // --------------------------------------------------
+    // Using the full valid dataset keeps the axes fixed
+    // when switching between 2021, 2022, 2023, and 2024.
+
     const x = d3.scaleLinear()
       .domain(
         d3.extent(
-          filteredData,
+          validData,
           d => d.mortgage_owner_burden_pct
         )
       )
@@ -113,7 +131,7 @@ function drawScatterplot(data, cbsa, year) {
     const y = d3.scaleLinear()
       .domain(
         d3.extent(
-          filteredData,
+          validData,
           d => d.renter_burden_pct
         )
       )
@@ -121,10 +139,10 @@ function drawScatterplot(data, cbsa, year) {
       .range([height, 0]);
 
 
-    // -----------------------------
-    // 6. Draw axes
-    // -----------------------------
-    chart.append("g")
+    // --------------------------------------------------
+    // 7. Draw fixed axes
+    // --------------------------------------------------
+    const xAxisGroup = chart.append("g")
       .attr(
         "transform",
         `translate(0,${height})`
@@ -132,13 +150,13 @@ function drawScatterplot(data, cbsa, year) {
       .call(d3.axisBottom(x));
 
 
-    chart.append("g")
+    const yAxisGroup = chart.append("g")
       .call(d3.axisLeft(y));
 
 
-    // -----------------------------
-    // 7. Axis labels
-    // -----------------------------
+    // --------------------------------------------------
+    // 8. Axis labels
+    // --------------------------------------------------
     chart.append("text")
       .attr("class", "axis-label")
       .attr("x", width / 2)
@@ -160,27 +178,26 @@ function drawScatterplot(data, cbsa, year) {
       );
 
 
-    // -----------------------------
-    // 8. Chart title
-    // -----------------------------
-    svg.append("text")
+    // --------------------------------------------------
+    // 9. Dynamic chart title
+    // --------------------------------------------------
+    const title = svg.append("text")
       .attr("class", "chart-title")
       .attr("x", margin.left)
-      .attr("y", 30)
-      .text(
-        "Renter vs. Mortgaged-Owner Housing Cost Burden, 2024"
-      );
+      .attr("y", 30);
 
 
-    // -----------------------------
-    // 9. Equality line: y = x
-    // -----------------------------
+    // --------------------------------------------------
+    // 10. Equality line: y = x
+    // --------------------------------------------------
+    // Because axes are fixed, the equality line also stays fixed.
+
     const lineMin = Math.max(
       x.domain()[0],
       y.domain()[0]
     );
 
-    const high = Math.min(
+    const lineMax = Math.min(
       x.domain()[1],
       y.domain()[1]
     );
@@ -194,7 +211,6 @@ function drawScatterplot(data, cbsa, year) {
       .attr("y2", y(lineMax));
 
 
-    // Label for equality line
     chart.append("text")
       .attr("x", x(lineMax) - 5)
       .attr("y", y(lineMax) - 8)
@@ -204,9 +220,9 @@ function drawScatterplot(data, cbsa, year) {
       .text("Equal burden");
 
 
-    // -----------------------------
-    // 10. Define burden groups
-    // -----------------------------
+    // --------------------------------------------------
+    // 11. Color encoding
+    // --------------------------------------------------
     function burdenGroup(d) {
 
       if (d.gap > 5) {
@@ -237,12 +253,9 @@ function drawScatterplot(data, cbsa, year) {
     }
 
 
-    // -----------------------------
-    // 11. Tooltip
-    // -----------------------------
-
-    // Remove an old tooltip if the script gets
-    // run more than once
+    // --------------------------------------------------
+    // 12. Tooltip
+    // --------------------------------------------------
     d3.selectAll(".scatter-tooltip").remove();
 
 
@@ -252,108 +265,20 @@ function drawScatterplot(data, cbsa, year) {
       .style("opacity", 0);
 
 
-    // -----------------------------
-    // 12. Draw metro points
-    // -----------------------------
-    chart.selectAll(".metro-point")
-      .data(filteredData)
-      .enter()
-      .append("circle")
-
-      .attr("class", "metro-point")
-
-      .attr(
-        "cx",
-        d => x(d.mortgage_owner_burden_pct)
-      )
-
-      .attr(
-        "cy",
-        d => y(d.renter_burden_pct)
-      )
-
-      .attr("r", 5)
-
-      .attr(
-        "fill",
-        d => pointColor(d)
-      )
-
-      .attr("opacity", 0.78)
-
-
-      // Hover starts
-      .on("mouseover", function(event, d) {
-
-        d3.select(this)
-          .attr("r", 8)
-          .attr("stroke", "#222")
-          .attr("stroke-width", 1.5)
-          .attr("opacity", 1);
-
-
-        tooltip
-          .style("opacity", 1)
-          .html(`
-            <strong>${d.metro_name}</strong>
-            <br>
-            Renter burden:
-            ${d.renter_burden_pct.toFixed(1)}%
-            <br>
-            Mortgaged-owner burden:
-            ${d.mortgage_owner_burden_pct.toFixed(1)}%
-            <br>
-            Renter − owner gap:
-            ${d.gap.toFixed(1)} pp
-          `);
-      })
-
-
-      // Tooltip follows mouse
-      .on("mousemove", function(event) {
-
-        tooltip
-          .style(
-            "left",
-            (event.pageX + 15) + "px"
-          )
-          .style(
-            "top",
-            (event.pageY - 25) + "px"
-          );
-      })
-
-
-      // Hover ends
-      .on("mouseout", function() {
-
-        d3.select(this)
-          .attr("r", 5)
-          .attr("stroke", "none")
-          .attr("opacity", 0.78);
-
-
-        tooltip
-          .style("opacity", 0);
-      });
-
-
-    // -----------------------------
+    // --------------------------------------------------
     // 13. Legend
-    // -----------------------------
+    // --------------------------------------------------
     const legendData = [
 
-      brushLayer.call(brush.move, null);
+      {
+        label: "Renter burden > owner burden by more than 5 pp",
+        color: "#e76f51"
+      },
 
-      if (x1 - x0 < 5 || y1 - y0 < 5) {
-        return;
-      }
-
-      blockClickUntil = Date.now() + 180;
-
-      const matched = visible.filter(d => {
-        const px = x(d.x);
-        const py = y(d.y);
+      {
+        label: "Similar burden (within ±5 pp)",
+        color: "#999999"
+      },
 
       {
         label: "Owner burden > renter burden by more than 5 pp",
@@ -371,7 +296,7 @@ function drawScatterplot(data, cbsa, year) {
       );
 
 
-    // White background behind legend
+    // Legend background
     legend.append("rect")
       .attr("x", -10)
       .attr("y", -15)
@@ -410,7 +335,7 @@ function drawScatterplot(data, cbsa, year) {
       );
 
 
-    // Legend text
+    // Legend labels
     legend.selectAll(".legend-text")
       .data(legendData)
       .enter()
@@ -425,16 +350,180 @@ function drawScatterplot(data, cbsa, year) {
       .text(d => d.label);
 
 
-    // -----------------------------
-    // 14. Console check
-    // -----------------------------
-    console.log(
-      "Scatterplot metros:",
-      filteredData.length
-    );
+    // --------------------------------------------------
+    // 14. Update scatterplot for selected year
+    // --------------------------------------------------
+    function updateChart(selectedYear) {
+
+      const yearData = validData.filter(
+        d => d.year === selectedYear
+      );
+
+
+      // Update title
+      title.text(
+        `Renter vs. Mortgaged-Owner Housing Cost Burden, ${selectedYear}`
+      );
+
+
+      // --------------------------------------------------
+      // 15. Data join
+      // --------------------------------------------------
+      const points = chart.selectAll(".metro-point")
+        .data(
+          yearData,
+          d => d.cbsa_code
+        );
+
+
+      // Remove metros no longer present
+      points.exit()
+        .transition()
+        .duration(300)
+        .attr("r", 0)
+        .remove();
+
+
+      // Add new metro points
+      const enteredPoints = points.enter()
+        .append("circle")
+        .attr("class", "metro-point")
+        .attr("r", 0)
+        .attr(
+          "cx",
+          d => x(d.mortgage_owner_burden_pct)
+        )
+        .attr(
+          "cy",
+          d => y(d.renter_burden_pct)
+        )
+        .attr(
+          "fill",
+          d => pointColor(d)
+        )
+        .attr("opacity", 0.78);
+
+
+      // Combine new and existing points
+      const allPoints = enteredPoints.merge(points);
+
+
+      // --------------------------------------------------
+      // 16. Tooltip interaction
+      // --------------------------------------------------
+      allPoints
+
+        .on("mouseover", function(event, d) {
+
+          d3.select(this)
+            .attr("r", 8)
+            .attr("stroke", "#222")
+            .attr("stroke-width", 1.5)
+            .attr("opacity", 1);
+
+
+          tooltip
+            .style("opacity", 1)
+            .html(`
+              <strong>${d.metro_name}</strong>
+              <br>
+              Year: ${d.year}
+              <br>
+              Renter burden:
+              ${d.renter_burden_pct.toFixed(1)}%
+              <br>
+              Mortgaged-owner burden:
+              ${d.mortgage_owner_burden_pct.toFixed(1)}%
+              <br>
+              Renter − owner gap:
+              ${d.gap.toFixed(1)} pp
+            `);
+        })
+
+
+        .on("mousemove", function(event) {
+
+          tooltip
+            .style(
+              "left",
+              (event.pageX + 15) + "px"
+            )
+            .style(
+              "top",
+              (event.pageY - 25) + "px"
+            );
+        })
+
+
+        .on("mouseout", function() {
+
+          d3.select(this)
+            .attr("r", 5)
+            .attr("stroke", "none")
+            .attr("opacity", 0.78);
+
+
+          tooltip
+            .style("opacity", 0);
+        });
+
+
+      // --------------------------------------------------
+      // 17. Animate point positions and colors
+      // --------------------------------------------------
+      allPoints
+        .transition()
+        .duration(500)
+
+        .attr(
+          "cx",
+          d => x(d.mortgage_owner_burden_pct)
+        )
+
+        .attr(
+          "cy",
+          d => y(d.renter_burden_pct)
+        )
+
+        .attr("r", 5)
+
+        .attr(
+          "fill",
+          d => pointColor(d)
+        );
+
+
+      console.log(
+        `Scatterplot ${selectedYear}:`,
+        yearData.length,
+        "metros"
+      );
+    }
+
+
+    // --------------------------------------------------
+    // 18. Year selector interaction
+    // --------------------------------------------------
+    yearSelect.on("change", function() {
+
+      const selectedYear = +this.value;
+
+      updateChart(selectedYear);
+
+    });
+
+
+    // --------------------------------------------------
+    // 19. Initial view = 2024
+    // --------------------------------------------------
+    updateChart(2024);
 
   })
 
+
+  // --------------------------------------------------
+  // 20. Error handling
+  // --------------------------------------------------
   .catch(error => {
 
     console.error(
@@ -447,7 +536,7 @@ function drawScatterplot(data, cbsa, year) {
 }
 
 
-// -----------------------------
-// Run chart
-// -----------------------------
+// --------------------------------------------------
+// Run scatterplot
+// --------------------------------------------------
 renderScatterplot();
