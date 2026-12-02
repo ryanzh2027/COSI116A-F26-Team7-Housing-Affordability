@@ -46,11 +46,22 @@
     
     <h1>Motivation</h1>
     
-    <p><em>Summary of user needs and motivating questions.</em></p>
-    
-    <p><em>Expectation: There is a clear focus, and a developed explanation of the problem, and a reasonable response is proposed.</em></p>
+    <p>Housing costs can take a different share of household income depending
+      on where people live and whether they rent or own a home with a mortgage.
+      We built this explorer for readers who want to compare those pressures
+      across U.S. metropolitan areas using Census data from 2021 to 2024.</p>
 
-    
+    <p>We define a household as cost burdened when it spends at least 30% of its
+      income on housing. The dashboard calculates the share of households at or above
+      that threshold separately for renters and homeowners with a mortgage.
+      Median household income and median home value provide additional context.</p>
+
+    <ul>
+      <li>Where are renter and mortgage-owner burdens highest?</li>
+      <li>In which metros is the gap between those two rates widest?</li>
+      <li>How have the rates changed in the metros we want to compare?</li>
+    </ul>
+
     <h1>Visualization</h1>
     
     <p><em>Include the interactive visualization as part of this page. Static example follows.</em></p>
@@ -270,9 +281,72 @@
        a <a href="files/demo.mp4">link to the video</a> instead.</p>
     </video>
 
-    <h1>Visualization explanation</h1>
-    
-    <p><em>Final visualization screenshots (PNG images), design justifications, UI walk-through, and linked presentation slides.</em></p>
+    <h1>Visualization Explanation</h1>
+
+    <p>The screenshots and walkthrough below show the four-view dashboard
+      from the earlier linked-view build.</p>
+
+    <p>Each view answers a different question about the same metro areas. A
+      shared selection lets you follow a metro from its location on the map to
+      its trend, its position in the scatterplot, and its rank.</p>
+
+    <h2>Map</h2>
+    <p>Metro boundaries show where each estimate applies. In the renter burden
+      view, darker blue indicates a higher share of cost-burdened renters.
+      The year and housing indicator controls change which values the map
+      displays.</p>
+    <figure style="margin: 1em 0 2em;">
+      <img style="display: block; max-width: 100%; height: auto;" src="images/dashboard-map.png" width="1048" height="650" loading="lazy"
+           alt="U.S. metro map of 2024 renter cost burden. Darker blue indicates higher burden.">
+      <figcaption>Renter cost burden across U.S. metros in 2024.</figcaption>
+    </figure>
+
+    <h2>Trends</h2>
+    <p>The horizontal axis shows the year, and the vertical axis shows the
+      selected indicator. In the burden comparison view, orange lines show
+      renter burden and blue lines show mortgage-owner burden for the selected
+      metros. Faint background lines show the broader distribution. Check the
+      metro's boundary comparability before interpreting a change across years.</p>
+    <figure style="margin: 1em 0 2em;">
+      <img style="display: block; max-width: 100%; height: auto;" src="images/dashboard-trends.png" width="599" height="361" loading="lazy"
+           alt="Trend chart showing renter and mortgage-owner burden for three selected metros from 2021 to 2024.">
+      <figcaption>Selected metro trends against the broader set of metro trends.</figcaption>
+    </figure>
+
+    <h2>Metro Comparison</h2>
+    <p>Each point represents one metro in the selected year. In the burden
+      view, mortgage-owner burden is on the horizontal axis and renter burden
+      is on the vertical axis. Points above the diagonal have higher renter
+      burden. Switch to the market view to compare median household income and
+      median home value.</p>
+    <figure style="margin: 1em 0 2em;">
+      <img style="display: block; max-width: 100%; height: auto;" src="images/dashboard-scatterplot.png" width="603" height="413" loading="lazy"
+           alt="Scatterplot highlighting Boston, New York, and Los Angeles above the equal-burden line.">
+      <figcaption>Boston, New York and Los Angeles highlighted in the 2024 burden comparison.</figcaption>
+    </figure>
+
+    <h2>Rankings</h2>
+    <p>Bar length shows the value of the selected indicator. Use Top N,
+      Bottom N, or All Metros to change which ranks appear. Selected metros
+      remain visible in rank order, so you can compare them with the highest
+      and lowest values for the same year.</p>
+    <figure style="margin: 1em 0 2em;">
+      <img style="display: block; max-width: 100%; height: auto;" src="images/dashboard-rankings.png" width="950" height="502" loading="lazy"
+           alt="Renter burden ranking showing the top three, bottom three, and three selected metros in orange.">
+      <figcaption>The three selected metros appear in orange between the highest and lowest ranks shown.</figcaption>
+    </figure>
+
+    <h2>Try a three-metro comparison</h2>
+    <ol>
+      <li>Choose <strong>2024</strong> and <strong>Renter Cost Burden</strong> on
+        the map. Click Boston to see its selection in the other views.</li>
+      <li>Hold <strong>Shift</strong> and click New York and Los Angeles to add
+        them. Hover over a mark to see its metro and exact values. You can also
+        drag a box in the scatterplot to select several metros at once.</li>
+      <li>Compare the selected trend lines and ranks. Change the year to see how
+        the map, scatterplot, and rankings update. Use <strong>Clear All</strong>
+        in the selection controls to reset the comparison.</li>
+    </ol>
 
     <h1>Data Analysis</h1>
     <p><em>Summary of data, data types, and data preprocessing.</em></p>
