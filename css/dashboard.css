@@ -117,6 +117,22 @@
 }
 
 
+/* .vis-holder .bar-scroll {
+  width: 100%;
+  max-height: 600px;
+  overflow-x: auto;
+  overflow-y: auto;
+} */
+
+.vis-holder .bar-scroll {
+  width: 100%;
+  min-width: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+
 /* Dashboard title and subtitle */
 
 .vis-holder .dashboard > h1,
