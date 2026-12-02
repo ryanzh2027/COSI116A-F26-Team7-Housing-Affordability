@@ -398,15 +398,17 @@
   <div class = "content-column">
 
     <h1>Demo Video</h1>
-    
-    <p>The demo video will be added here.</p>
-    <!-- After adding files/demo.mp4, remove the message above and uncomment this player.
-    <video controls width="100%">
+
+    <p>
+      This video demonstrates the main visualizations and
+      interactive features of our U.S. Housing Affordability Explorer.
+    </p>
+
+    <video controls preload="metadata" style="width: 100%; height: auto;">
       <source src="files/demo.mp4" type="video/mp4">
-      <p>Your browser doesn't support HTML5 video. Here is
-       a <a href="files/demo.mp4">link to the video</a> instead.</p>
+      Your browser does not support HTML5 video.
+      <a href="files/demo.mp4">Download the demo video.</a>
     </video>
-    -->
 
     <h1>Visualization explanation</h1>
     
@@ -534,9 +536,86 @@
 
     <h1>Task Analysis</h1>
 
-    <p><em>Summary of task table.</em></p>
+    <p>
+      Our primary goal is to help users explore and compare
+      housing affordability across U.S. metropolitan areas
+      from 2021 to 2024, with particular attention to the
+      differences between renters and homeowners with a
+      mortgage.
+    </p>
 
-    <p><em>Expectation: Clearly describes domain tasks, processes, goals and abstract tasks for domain problems.</em></p>
+    <p>
+      Following Munzner's task abstraction framework,
+      we translate domain-specific questions into abstract
+      visualization tasks involving exploration, identification,
+      comparison, and summarization.
+    </p>
+
+    <table style="width:100%; border-collapse:collapse;"
+          border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <th>Domain Task</th>
+          <th>Abstract Task</th>
+          <th>Visualization</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Explore geographic differences in housing affordability.</td>
+          <td>Explore and summarize spatial patterns.</td>
+          <td>Map</td>
+        </tr>
+
+        <tr>
+          <td>Examine changes in housing indicators from 2021 to 2024.</td>
+          <td>Identify and compare temporal trends.</td>
+          <td>Trends</td>
+        </tr>
+
+        <tr>
+          <td>Compare renter and mortgage-owner housing burdens.</td>
+          <td>Compare quantitative attributes and identify correlations.</td>
+          <td>Metro Comparison</td>
+        </tr>
+
+        <tr>
+          <td>Explore relationships between housing burden, income,
+              and home value.</td>
+          <td>Explore relationships between quantitative attributes.</td>
+          <td>Metro Comparison</td>
+        </tr>
+
+        <tr>
+          <td>Identify metros with the highest or lowest housing indicators.</td>
+          <td>Locate extremes and compare ranked items.</td>
+          <td>Rankings</td>
+        </tr>
+
+        <tr>
+          <td>Investigate individual metropolitan areas.</td>
+          <td>Look up items and identify attribute values.</td>
+          <td>Metro selection and tooltips</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      The dashboard primarily supports discovery rather than
+      presenting a predetermined conclusion. Users can filter
+      by year and housing indicator, select metropolitan areas,
+      compare trends, and examine individual data values.
+      These interactions allow users to move from an overall
+      view of housing affordability to more detailed comparisons.
+    </p>
+
+    <p>
+      The scope of our analysis is metropolitan-level housing
+      affordability. Neighborhood-level housing conditions and
+      individual household circumstances are beyond the scope
+      of the current dataset.
+    </p>
 
     <h1>Design Process</h1>
     
@@ -556,39 +635,54 @@
     
     <h1>Acknowledgments</h1>
 
-    <p><em>List here where any code, packages/libraries, text, images, designs, slides, etc. that you leverage come from. Include any use of LLMs and AIs.</em></p>
-    
     <ul>
-      <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock.</li>
-    
       <li>
-        <a href="https://github.com/topojson/topojson-client"
-          target="_blank">
-          TopoJSON Client
-        </a>
-        — Used to read and display the map boundaries.
+        <a href="https://d3js.org/">D3.js</a>
+        — Used to implement the interactive visualizations.
       </li>
 
       <li>
-        <a href="https://www.census.gov/programs-surveys/acs.html"
-          target="_blank">
-          U.S. Census Bureau
+        <a href="https://github.com/topojson/topojson-client">
+          TopoJSON Client
+        </a>
+        — Used to process and display geographic boundaries.
+      </li>
+
+      <li>
+        <a href="https://www.census.gov/programs-surveys/acs">
+          U.S. Census Bureau: American Community Survey
         </a>
         — ACS housing and income data from 2021 to 2024.
       </li>
 
       <li>
-        <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
-          target="_blank">
-          Census Cartographic Boundary Files
-        </a>
-        — Used for metro area boundaries.
+        U.S. Census Bureau Cartographic Boundary Files
+        — Used for metropolitan area boundaries.
       </li>
 
       <li>
-        OpenAI ChatGPT — Used to assist with coding, debugging, and writing revisions.
+        Python and pandas
+        — Used for data cleaning and preprocessing.
       </li>
 
+      <li>
+        <a href="https://github.com/COSI116A-Brandeis-Infovis/COSI-116A-Final-Project-Template">
+          COSI 116A Final Project Template
+        </a>
+        — Provided by the Brandeis University course staff.
+      </li>
+
+      <li>
+        Tamara Munzner, <em>Visualization Analysis and Design</em>,
+        and COSI 116A course materials
+        — Informed our task abstraction and visualization design.
+      </li>
+
+      <li>
+        OpenAI ChatGPT
+        — Used to assist with coding, debugging, and writing
+        revisions. 
+      </li>
     </ul>
 
     
