@@ -8,7 +8,8 @@
 .vis-holder #barchart {
   display: block;
   width: 100%;
-  min-width: 680px;
+  max-width: 100%;
+  min-width: 0;
   height: auto;
 }
 
@@ -17,9 +18,10 @@
 .vis-holder .bar-scroll {
   width: 100%;
   min-width: 0;
-  max-height: 600px;
-  overflow-x: auto;
+  height: 600px;
+  overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 /* Bar Chart controls */
@@ -197,24 +199,6 @@
 }
 
 
-
-/* Bar Chart — automatic height */
-
-.vis-holder .bar-scroll {
-  width: 100%;
-  min-width: 0;
-  max-height: none;
-  overflow-x: hidden;
-  overflow-y: visible;
-}
-
-.vis-holder #barchart {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  height: auto;
-}
 
 /* Hide number field in All mode */
 
