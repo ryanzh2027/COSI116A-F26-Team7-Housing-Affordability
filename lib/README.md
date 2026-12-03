@@ -1,3 +1,8 @@
-# Put JavaScript libraries you use in this folder
+# Libraries
 
-We already include D3 for you. For each library create a folder including a `LICENSE` text file with the software license for the library.
+This folder contains JavaScript libraries used by the project.
+
+- D3.js: Used to create interactive visualizations.
+- TopoJSON: Used to process geographic boundary data for the map.
+
+These libraries support the dashboard and its interactive features.

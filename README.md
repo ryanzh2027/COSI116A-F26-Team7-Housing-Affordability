@@ -1,73 +1,53 @@
-# COSI 116A Final Project Template
+# U.S. Housing Affordability Explorer
 
-This template will help you get started with your project. Please look through all these materials so you know how to organize your project.
+COSI 116A — Information Visualization  
+Fall 2026 | Team 7 | Brandeis University
 
-## Hosting Your Project
+## Overview
 
-Your project is a static website: `index.html` plus the files it loads. At the end of the semester, if you would like your project hosted publicly, let the instructor know and we will upload it to a Brandeis COSI web address.
+This project explores housing affordability across U.S. metropolitan areas from 2021 to 2024. The dashboard includes four linked views: a map, a trend chart, a scatterplot, and a ranking chart.
+
+Users can explore housing burden rates for renters and homeowners with mortgages, burden gaps, median household income, and median home values.
+
+## Live Website
+
+https://ryanzh2027.github.io/COSI116A-F26-Team7-Housing-Affordability/
 
 ## Setup
 
-**Under no circumstances should you be editing files via the GitHub user interface.** Do all your edits locally after cloning the repository.
+1. Clone or download this repository.
+2. Open a terminal in the project folder.
+3. Start a local web server:
 
-1. Clone this repository to your local machine. E.g., in your terminal / command prompt `CD` to where you want this the folder for this activity to be. Then run `git clone <YOUR_REPO_URL>`
+   `python3 -m http.server 8000`
 
-1. `CD` or open a terminal / command prompt window into the cloned folder.
+4. Open http://localhost:8000 in Chrome or Firefox.
 
-1. Start a simple python webserver. E.g., one of these commands:
-    * `python -m http.server 8000`
-    * `python3 -m http.server 8000`
-    * `py -m http.server 8000`
-    If you are using Python 2 you will need to use `python -m SimpleHTTPServer 8000` instead, but please switch to Python 3 as [Python 2 was sunset on 2020.01.01](https://www.python.org/doc/sunset-python-2/).
+## How to Use
 
-1. Wait for the output: `Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/)`
+- Select a year and housing indicator on the map.
+- Select metropolitan areas to compare their data across the linked views.
+- Use the trend chart to explore changes over time.
+- Use the scatterplot to compare housing indicators.
+- Use the ranking chart to find metropolitan areas with high or low values.
 
-1. Now open your web browser (Firefox or Chrome) and navigate to the URL: http://localhost:8000
+## Data and Preprocessing
 
-## Root Files
-* `README.md` is this explanatory file for the repo.
+The project uses ACS 1-Year data from the U.S. Census Bureau for 2021–2024.
 
-* `index.html` contains the main website content. It includes comments surrounded by `<!--` and `-->` to help guide you through making your edits.
+The [housing_eda.ipynb](files/housing_eda.ipynb) notebook includes data downloading, cleaning, exploratory analysis, indicator calculations, and geographic comparability checks.
 
-* `style.css` contains the CSS.
+To reproduce the processed data, open the notebook in Jupyter Notebook or VS Code and run all cells in order. Missing source files are downloaded automatically, and the processed CSV files are saved in the `outputs/` folder.
 
-* `LICENCE` is your source code license.
+The processed data is already included in the repository. Running the notebook is not required to use the dashboard.
 
-## Folders
-Each folder has an explanatory `README.md` file
+## Project Structure
 
-* `data` is where you will put your data files.
-
-* `favicons` contains the favicons for the course projects. You shouldn't change anything here.
-
-* `files` will contain your slides (PDF) and video (MP4).
-
-* `images` will contain your screenshots, diagrams, and photos.
-
-* `js` will contain all JavaScript files you write.
-
-  * `visualization.js` is the main code that builds all your visualizations. Each visualization should be built following the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
-  
-* `lib` will contain any JavaScript library you use. It currently includes D3.
-
-## Workflow
-
-As you work with your team, you may have issues merging your changes. We recommend you pick one member of the team to be the project manager and deal with merging any pull requests.
-
-Instead of all working directly out of the main branch, you can try adopting a Git branching model for development. See, e.g., [this article by Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/).
-
-
-## Grading
-
-Make sure to check these aspects of your work, which are important for every submission:
-
-* Coding was done properly:
-    * Your code was regularly committed and not edited via the GitHub user interface online.
-    * You have clear, commented, and validated code.
-    * Your web page loads properly and looks as expected in the latest Firefox and Chrome browsers.
-    * Any code from other sources (modified or copied straight) is acknowledged.
-
-* Your visualization works as required:
-    * Styles are consistent across views.
-    * None of the visualizations change size or move on the screen as you interact with them.
-    
+- `index.html`: Main project website.
+- `data/`: Processed data, geographic boundary files, and data dictionary.
+- `files/`: Presentation slides, demo video, and data preprocessing notebook.
+- `images/`: Screenshots and design sketches.
+- `js/`: D3 visualization and interaction code.
+- `css/`: Website and visualization styles.
+- `lib/`: JavaScript libraries.
+- `favicons/`: Website icons.

@@ -1,3 +1,3 @@
 # Favicons
 
-Generated using [realfavicongenerator.net](https://realfavicongenerator.net/).
+This folder contains the original favicon files provided by the COSI 116A project template. They are used as website icons.
